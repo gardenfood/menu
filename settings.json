@@ -16,5 +16,6 @@
   "instagram_url": "كمان احمد محمود بيك",
   "click_sound": "./images/sound_1784329197355.mp3",
   "enable_currency_toggle": true,
-  "syp_round_step": 0
+  "syp_round_step": 0,
+  "fallback_usd_rate": 3
 }
