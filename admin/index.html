@@ -111,20 +111,26 @@
            3. الهيدر والتنقل السفلي والواجهات
            ========================================================= */
         .app-header {
-            background: var(--surface); padding: 18px 20px; display: flex; justify-content: space-between;
+            background: var(--surface); padding: 16px 18px; display: flex; justify-content: space-between;
             align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); position: sticky; top: 0;
             z-index: 100; border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg);
             gap: 10px;
         }
-        .app-header h1 { font-size: 1.3rem; font-weight: 900; }
+        .app-header h1 { font-size: 1.22rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .app-header-back {
-            background: var(--primary-light); color: var(--primary); border: none; padding: 8px 15px;
-            border-radius: 50px; font-weight: 900; font-size: 0.9rem; cursor: pointer; display: none;
+            background: var(--primary-light); color: var(--primary); border: none; padding: 8px 14px;
+            border-radius: 50px; font-weight: 900; font-size: 0.88rem; cursor: pointer; display: none; flex-shrink: 0;
         }
         .rate-pill {
-            background: #f0fdf4; border: 1.5px solid #bbf7d0; color: var(--primary-dark);
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac; color: var(--primary-dark);
             padding: 6px 12px; border-radius: 50px; font-size: 0.82rem; font-weight: 900;
-            display: flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap;
+            display: flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(12, 161, 67, 0.1); transition: var(--transition); flex-shrink: 0;
+        }
+        .rate-pill:active { transform: scale(0.95); }
+        .rate-margin-chip {
+            background: var(--primary); color: #fff; font-size: 0.72rem; font-weight: 900;
+            padding: 2px 7px; border-radius: 50px; direction: ltr;
         }
 
         .bottom-nav {
@@ -145,7 +151,7 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         /* =========================================================
-           4. البطاقات وإدارة المحتوى والإعدادات
+           4. البطاقات وإدارة المحتوى والأسعار الحية
            ========================================================= */
         .card {
             background: var(--surface); padding: 12px 10px; border-radius: var(--radius-lg);
@@ -154,8 +160,13 @@
         }
         .card img { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; background: var(--bg); flex-shrink: 0; }
         .card-info { flex-grow: 1; min-width: 0; padding: 0 4px; }
-        .card-info h3 { font-weight: 900; font-size: 1.05rem; margin-bottom: 3px; }
-        .card-info p { font-weight: 800; color: var(--primary); font-size: 0.95rem; }
+        .card-info h3 { font-weight: 900; font-size: 1.04rem; margin-bottom: 3px; }
+        .card-info p { font-weight: 800; color: var(--primary); font-size: 0.94rem; }
+        .card-syp-badge {
+            display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
+            background: #f0fdf4; border: 1px solid #bbf7d0; color: var(--primary-dark);
+            font-size: 0.78rem; font-weight: 800; padding: 2px 9px; border-radius: 50px;
+        }
 
         .actions-group { display: flex; flex-direction: column; gap: 6px; }
         .actions-row { display: flex; gap: 6px; justify-content: flex-end; }
@@ -191,48 +202,164 @@
         .fab-btn:active { transform: scale(0.95); }
         .fab-btn.secondary { background: #111827; box-shadow: 0 10px 20px rgba(17, 24, 39, 0.2); }
 
-        .sheet-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .sheet-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s; backdrop-filter: blur(2px); }
         .sheet-overlay.active { opacity: 1; pointer-events: all; }
         .bottom-sheet {
             position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
-            border-radius: 32px 32px 0 0; padding: 25px 20px 40px 20px; z-index: 1000;
-            transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 -15px 40px rgba(0,0,0,0.1); max-height: 90vh; overflow-y: auto;
+            border-radius: 32px 32px 0 0; padding: 25px 20px 36px 20px; z-index: 1000;
+            transform: translateY(100%); transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1);
+            box-shadow: 0 -15px 40px rgba(0,0,0,0.12); max-height: 92vh; overflow-y: auto;
         }
         .bottom-sheet.active { transform: translateY(0); }
-        .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .sheet-header h2 { font-size: 1.25rem; font-weight: 900; }
         .close-sheet { background: var(--bg); border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
 
-        .input-group { margin-bottom: 15px; }
-        .input-group label { display: block; font-weight: 800; font-size: 0.95rem; margin-bottom: 8px; color: var(--text-dark); }
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; font-weight: 800; font-size: 0.92rem; margin-bottom: 7px; color: var(--text-dark); }
         .input-group input, .input-group textarea, .input-group select {
-            width: 100%; padding: 15px; border-radius: var(--radius-md); border: 2px solid #eee;
-            font-size: 1rem; font-weight: 700; outline: none; background: var(--bg);
+            width: 100%; padding: 14px; border-radius: var(--radius-md); border: 2px solid #eee;
+            font-size: 1rem; font-weight: 700; outline: none; background: var(--bg); transition: var(--transition);
         }
         .input-group input:focus, .input-group textarea:focus, .input-group select:focus { border-color: var(--primary); background: var(--surface); }
+
+        .live-customer-preview-bar {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1.5px solid #86efac; border-radius: var(--radius-md);
+            padding: 12px 14px; margin-bottom: 16px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .live-customer-preview-bar .lcp-label { font-size: 0.85rem; font-weight: 800; color: #166534; }
+        .live-customer-preview-bar .lcp-val { font-size: 1.15rem; font-weight: 900; color: var(--primary-dark); white-space: nowrap; }
 
         .toggle-setting-row {
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
             background: var(--bg); padding: 14px 16px; border-radius: var(--radius-md);
-            margin-bottom: 15px; border: 2px solid #eee;
+            margin-bottom: 14px; border: 2px solid #eee;
         }
-        .toggle-setting-row strong { display: block; font-size: 0.96rem; color: var(--text-dark); }
-        .toggle-setting-row small { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
+        .toggle-setting-row strong { display: block; font-size: 0.94rem; color: var(--text-dark); }
+        .toggle-setting-row small { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 2px; line-height: 1.4; }
         .switch-input { width: 22px; height: 22px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
 
-        .live-rate-box {
-            background: var(--primary-light); border: 1.5px solid #bbf7d0; border-radius: var(--radius-md);
-            padding: 14px 16px; margin-bottom: 15px; display: flex; justify-content: space-between;
-            align-items: center; gap: 10px; flex-wrap: wrap;
+        /* =========================================================
+           4.5. لوحة التسعير الذكي والهامش (الإعدادات + النافذة السريعة)
+           ========================================================= */
+        .settings-card {
+            background: var(--surface); border-radius: var(--radius-lg); padding: 18px 16px;
+            margin-bottom: 16px; border: 1px solid #e5e7eb; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .section-title { font-weight: 900; font-size: 1.12rem; color: var(--primary-dark); margin: 0 0 14px 0; display: flex; align-items: center; gap: 8px; }
+
+        .rate-equation-card {
+            background: linear-gradient(145deg, #f0fdf4, #ffffff);
+            border: 2px solid #bbf7d0; border-radius: 20px; padding: 14px; margin-bottom: 16px;
+        }
+        .rate-eq-top {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed #bbf7d0;
+        }
+        .rate-source-pill {
+            font-size: 0.78rem; font-weight: 800; color: #166534; background: #dcfce7;
+            padding: 4px 10px; border-radius: 50px;
+        }
+        .rate-eq-grid {
+            display: grid; grid-template-columns: 1fr auto 1fr auto 1.15fr;
+            align-items: center; gap: 6px; text-align: center;
+        }
+        .eq-box {
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 6px;
+        }
+        .eq-box.final {
+            background: var(--primary); border-color: var(--primary-dark); color: #fff;
+            box-shadow: 0 6px 14px rgba(12, 161, 67, 0.25);
+        }
+        .eq-box small { display: block; font-size: 0.72rem; font-weight: 800; color: var(--text-muted); margin-bottom: 3px; }
+        .eq-box.final small { color: rgba(255,255,255,0.88); }
+        .eq-box strong { display: block; font-size: 1.05rem; font-weight: 900; color: var(--text-dark); direction: ltr; }
+        .eq-box.final strong { color: #fff; font-size: 1.12rem; }
+        .eq-op { font-weight: 900; font-size: 1.15rem; color: var(--primary-dark); }
+
+        .margin-control-box {
+            background: #fffbeb; border: 2px solid #fde68a; border-radius: 18px;
+            padding: 14px; margin-bottom: 16px;
+        }
+        .margin-control-header {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
+        }
+        .margin-control-header label { font-weight: 900; font-size: 0.96rem; color: #92400e; margin: 0; }
+        .margin-input-row {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+        }
+        .margin-input-row input {
+            flex: 1; padding: 13px; border-radius: 14px; border: 2px solid #fcd34d;
+            background: #fff; font-size: 1.25rem; font-weight: 900; text-align: center;
+            color: #92400e; direction: ltr; outline: none;
+        }
+        .margin-input-row input:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+        .margin-step-btns {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+        }
+        .margin-step-btn {
+            background: #fff; border: 1.5px solid #fcd34d; color: #92400e; padding: 8px 4px;
+            border-radius: 11px; font-weight: 900; font-size: 0.84rem; cursor: pointer;
+            transition: var(--transition); direction: ltr;
+        }
+        .margin-step-btn:active { transform: scale(0.93); background: #fef3c7; }
+        .margin-step-btn.reset { color: var(--danger); border-color: #fecaca; background: #fff5f5; }
+
+        .mode-cards-grid {
+            display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px;
+        }
+        .mode-card {
+            display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px;
+            border-radius: 16px; border: 2px solid #e2e8f0; background: var(--bg);
+            cursor: pointer; transition: var(--transition);
+        }
+        .mode-card.active {
+            border-color: var(--primary); background: #f0fdf4;
+            box-shadow: 0 4px 12px rgba(12, 161, 67, 0.12);
+        }
+        .mode-card-radio {
+            width: 22px; height: 22px; border-radius: 50%; border: 2px solid #cbd5e1;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+        }
+        .mode-card.active .mode-card-radio { border-color: var(--primary); background: var(--primary); }
+        .mode-card.active .mode-card-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+        .mode-card-title { font-weight: 900; font-size: 0.96rem; color: var(--text-dark); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .mode-card-desc { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+        .mode-rec-badge { background: var(--primary); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 50px; }
+
+        .simulator-box {
+            background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 14px;
+        }
+        .sim-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+        .sim-input-wrap {
+            display: flex; align-items: center; gap: 6px; background: #fff;
+            border: 2px solid #cbd5e1; border-radius: 12px; padding: 6px 10px; width: 125px;
+        }
+        .sim-input-wrap input {
+            width: 100%; border: none; outline: none; font-weight: 900; font-size: 1.05rem;
+            text-align: center; direction: ltr; color: var(--text-dark);
+        }
+        .sim-result {
+            flex: 1; background: var(--primary-light); color: var(--primary-dark);
+            border: 1px solid #bbf7d0; border-radius: 12px; padding: 10px 12px;
+            font-weight: 900; font-size: 1.05rem; text-align: center;
+        }
+        .sim-quick-examples {
+            display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+        }
+        .sim-pill {
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 50px;
+            padding: 4px 10px; font-size: 0.78rem; font-weight: 800; color: #334155;
         }
 
         .image-upload-box {
             background: var(--bg); border: 2px dashed #cbd5e1; border-radius: var(--radius-lg);
-            padding: 25px 20px; text-align: center; position: relative; margin-bottom: 20px; cursor: pointer;
+            padding: 25px 20px; text-align: center; position: relative; margin-bottom: 18px; cursor: pointer;
         }
         .image-upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; }
         .image-upload-box img { max-width: 100%; max-height: 200px; border-radius: 12px; margin-top: 15px; display: none; object-fit: contain; }
-        .section-title { font-weight: 900; font-size: 1.15rem; color: var(--primary); margin: 22px 0 14px 0; display: flex; align-items: center; gap: 8px; }
 
         .crop-modal { position: fixed; inset: 0; background: #000; z-index: 10005; display: none; flex-direction: column; }
         .crop-area { flex-grow: 1; overflow: hidden; background: #111; }
@@ -242,16 +369,19 @@
         .crop-btn.cancel { background: #444; color: white; }
 
         /* =========================================================
-           5. التعديل السريع للأسعار (أكورديون + اختيار العملة)
+           5. التعديل السريع للأسعار (أكورديون + معاينة السوري)
            ========================================================= */
+        .qe-toolbar {
+            display: flex; gap: 8px; margin-bottom: 12px; align-items: center;
+        }
         .accordion-header {
-            background: var(--primary-light); color: var(--primary-dark); padding: 16px 20px;
-            font-weight: 900; font-size: 1.08rem; border-radius: 14px; margin-top: 14px;
+            background: var(--primary-light); color: var(--primary-dark); padding: 15px 18px;
+            font-weight: 900; font-size: 1.05rem; border-radius: 14px; margin-top: 12px;
             display: flex; justify-content: space-between; align-items: center; cursor: pointer;
             border: 2px solid transparent; transition: var(--transition);
         }
         .accordion-header.active { border-color: var(--primary); border-radius: 14px 14px 0 0; }
-        .accordion-arrow { transition: transform 0.3s ease; font-size: 1.1rem; }
+        .accordion-arrow { transition: transform 0.3s ease; font-size: 1.05rem; }
         .accordion-header.active .accordion-arrow { transform: rotate(180deg); }
         .accordion-content {
             background: var(--surface); border-radius: 0 0 14px 14px; border: 1px solid #eee;
@@ -260,9 +390,15 @@
         .accordion-content.active { display: block; animation: slideDown 0.25s ease-out; }
         @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 
-        .qe-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #f1f5f9; flex-wrap: wrap; }
+        .qe-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid #f1f5f9; flex-wrap: wrap; }
         .qe-row:last-child { border-bottom: none; }
-        .qe-name { font-weight: 800; font-size: 0.96rem; color: var(--text-dark); flex: 1; min-width: 120px; }
+        .qe-name-col { flex: 1; min-width: 130px; }
+        .qe-name { font-weight: 800; font-size: 0.96rem; color: var(--text-dark); }
+        .qe-syp-live {
+            display: inline-block; margin-top: 3px; font-size: 0.78rem; font-weight: 800;
+            color: var(--primary-dark); background: #f0fdf4; padding: 1px 8px;
+            border-radius: 50px; border: 1px solid #dcfce7;
+        }
         .qe-input-wrapper {
             display: flex; align-items: center; gap: 5px; background: var(--bg);
             border: 2px solid #e2e8f0; border-radius: 12px; padding: 4px 8px; transition: var(--transition);
@@ -271,15 +407,15 @@
         .qe-input-wrapper.changed { background: var(--warning-bg) !important; border-color: var(--warning-border) !important; }
         .qe-input {
             border: none; background: transparent; font-size: 1.02rem; font-weight: 900;
-            color: var(--primary-dark); width: 74px; text-align: center; outline: none; direction: ltr;
+            color: var(--primary-dark); width: 72px; text-align: center; outline: none; direction: ltr;
         }
         .qe-input::-webkit-outer-spin-button, .qe-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         .qe-cur-select {
             border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 3px 6px;
             font-weight: 900; font-size: 0.84rem; color: var(--text-dark); outline: none; cursor: pointer;
         }
-        .qe-unit { font-weight: 800; color: var(--text-muted); font-size: 0.8rem; white-space: nowrap; }
-        .qe-sub-header { background: #f1f5f9; color: #475569; font-size: 0.92rem; font-weight: 900; padding: 8px 15px; border-bottom: 1px solid #e2e8f0; }
+        .qe-unit { font-weight: 800; color: var(--text-muted); font-size: 0.78rem; white-space: nowrap; }
+        .qe-sub-header { background: #f1f5f9; color: #475569; font-size: 0.9rem; font-weight: 900; padding: 8px 15px; border-bottom: 1px solid #e2e8f0; }
 
         /* =========================================================
            6. قسم الفواتير، محفوظات الزبائن، والمنتجات اليدوية
@@ -302,14 +438,14 @@
             border-radius: 20px; font-size: 0.8rem; font-weight: 900;
         }
 
-        .search-box-wrapper { position: relative; margin-bottom: 14px; }
+        .search-box-wrapper { position: relative; margin-bottom: 14px; flex: 1; }
         .search-input {
-            width: 100%; padding: 14px 44px 14px 42px; border-radius: var(--radius-md);
-            border: 2px solid #e2e8f0; background: var(--surface); font-size: 0.98rem;
+            width: 100%; padding: 13px 44px 13px 40px; border-radius: var(--radius-md);
+            border: 2px solid #e2e8f0; background: var(--surface); font-size: 0.96rem;
             font-weight: 700; outline: none; transition: var(--transition);
         }
         .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
-        .search-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; pointer-events: none; }
+        .search-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 1.05rem; pointer-events: none; }
         .clear-search-btn {
             position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
             background: #e2e8f0; border: none; width: 26px; height: 26px; border-radius: 50%;
@@ -375,7 +511,6 @@
         }
         .customer-name-input:focus { border-color: var(--primary); background: white; }
 
-        /* بطاقة إضافة منتج يدوي غير موجود بالمنيو */
         .manual-item-card {
             background: var(--surface); border-radius: 20px; padding: 14px; margin-bottom: 14px;
             border: 2px dashed #93c5fd; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.06);
@@ -503,7 +638,7 @@
         }
         .invoice-actions {
             display: flex; justify-content: space-between; align-items: center; gap: 8px;
-            width: 100%; max-width: 794px; margin-bottom: 16px; background: white;
+            width: 100%; max-width: 794px; margin-bottom: 10px; background: white;
             padding: 12px 14px; border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             flex-wrap: wrap;
         }
@@ -516,6 +651,14 @@
             font-weight: 900; font-size: 0.82rem; color: #475569; cursor: pointer; transition: var(--transition);
         }
         .inv-cur-btn.active { background: var(--primary); color: #fff; }
+        .inv-rate-strip {
+            width: 100%; max-width: 794px; margin-bottom: 12px; background: #f0fdf4;
+            border: 1px solid #bbf7d0; color: var(--primary-dark); border-radius: 14px;
+            padding: 8px 14px; display: none; justify-content: space-between; align-items: center;
+            gap: 10px; font-size: 0.85rem; font-weight: 800; flex-wrap: wrap;
+        }
+        .inv-rate-strip label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+        .inv-rate-strip input { width: 17px; height: 17px; accent-color: var(--primary); }
 
         .invoice-a4-wrapper { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
 
@@ -593,7 +736,7 @@
         @media print {
             @page { size: A4; margin: 10mm; }
             body { background: white; padding: 0; margin: 0; overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .app-header, .bottom-nav, #saveAllBanner, .invoice-actions, .no-print, #adminPwaBtn, .export-sticky-bar { display: none !important; }
+            .app-header, .bottom-nav, #saveAllBanner, .invoice-actions, .inv-rate-strip, .no-print, #adminPwaBtn, .export-sticky-bar { display: none !important; }
             .view { display: none !important; padding: 0 !important; }
             #view-invoice { display: block !important; padding: 0 !important; background: white; }
             .invoice-preview-container { background: white; padding: 0; min-height: auto; }
@@ -633,9 +776,10 @@
             <button class="app-header-back" id="adminBackBtn" onclick="goBackAdminLevel()">رجوع</button>
             <h1 id="headerTitle">الأقسام 🗂️</h1>
         </div>
-        <div class="rate-pill" id="headerRatePill" onclick="refreshLiveUsdRate(true)" title="اضغط لتحديث سعر الصرف">
+        <div class="rate-pill" id="headerRatePill" onclick="openQuickRateSheet()" title="اضغط للتحكم السريع بسعر الصرف والهامش">
             <span>💵</span>
             <span id="headerRateVal" dir="ltr">...</span>
+            <span class="rate-margin-chip" id="headerMarginChip" style="display:none;">+200</span>
         </div>
     </div>
 
@@ -651,13 +795,23 @@
          2. واجهة التعديل السريع للأسعار والعملة
          ========================================================= -->
     <div id="view-quickedit" class="view no-print" style="padding-bottom: 120px;">
-        <div style="background: white; padding: 15px; border-radius: var(--radius-lg); margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display:flex; align-items:center; gap:12px; border: 1px solid #eee;">
-            <div style="font-size:2rem; background: var(--primary-light); width: 50px; height: 50px; display:flex; justify-content:center; align-items:center; border-radius: 16px;">⚡</div>
+        <div style="background: white; padding: 14px; border-radius: var(--radius-lg); margin-bottom: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display:flex; align-items:center; gap:12px; border: 1px solid #eee;">
+            <div style="font-size:1.85rem; background: var(--primary-light); width: 48px; height: 48px; display:flex; justify-content:center; align-items:center; border-radius: 15px; flex-shrink:0;">⚡</div>
             <div>
-                <h3 style="font-weight:900; color:var(--primary); font-size:1.1rem; margin-bottom:3px;">التعديل السريع للأسعار والعملة</h3>
-                <p style="font-size:0.85rem; color:var(--text-muted); font-weight:700; line-height: 1.4;">اضغط على القسم، اكتب السعر بالدولار ($) أو الليرة (ل.س) واختر العملة مباشرة.</p>
+                <h3 style="font-weight:900; color:var(--primary); font-size:1.05rem; margin-bottom:2px;">التعديل السريع للأسعار</h3>
+                <p style="font-size:0.83rem; color:var(--text-muted); font-weight:700; line-height: 1.4;">أدخل السعر بالدولار ($) وشاهد فوراً السعر الذي سيظهر للزبون بالليرة السورية مع الهامش.</p>
             </div>
         </div>
+
+        <div class="qe-toolbar">
+            <div class="search-box-wrapper" style="margin-bottom:0;">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="qeSearchInput" class="search-input" placeholder="ابحث عن منتج لتعديل سعره..." oninput="filterQuickEdit()">
+                <button class="clear-search-btn" id="clearQeSearchBtn" onclick="clearQeSearch()">✕</button>
+            </div>
+            <button class="btn-outline" id="qeToggleAllBtn" onclick="toggleAllQuickEditAccordions()" style="padding:12px 13px; white-space:nowrap; font-size:0.84rem;">فتح الكل</button>
+        </div>
+
         <div id="quickEditContainer"></div>
     </div>
 
@@ -795,6 +949,14 @@
                 </div>
             </div>
 
+            <div class="inv-rate-strip no-print" id="invRateStrip">
+                <span id="invRateInfoText">السعر المحتسب: ...</span>
+                <label>
+                    <input type="checkbox" id="invIncludeMarginChk" checked onchange="onInvoiceMarginToggle(this.checked)">
+                    <span>احتساب الهامش (<span id="invMarginHint" dir="ltr">+0</span> ل.س)</span>
+                </label>
+            </div>
+
             <div class="invoice-a4-wrapper" id="invoiceA4Wrapper">
                 <div class="invoice-a4" id="printableA4">
                     <header class="inv-header" id="invHeader">
@@ -819,55 +981,143 @@
     </div>
 
     <!-- =========================================================
-         5. واجهة الإعدادات
+         5. واجهة الإعدادات (التسعير التلقائي + الهامش + الهوية)
          ========================================================= -->
-    <div id="view-settings" class="view no-print">
-        <div class="card" style="flex-direction: column; align-items: stretch; gap: 0;">
-            <div class="section-title">💵 إعدادات العملة والتحويل التلقائي (دولار ↔ ل.س)</div>
+    <div id="view-settings" class="view no-print" style="padding-bottom: 120px;">
 
-            <div class="live-rate-box">
-                <div>
-                    <div style="font-weight:900; color:var(--primary-dark); font-size:0.95rem;">سعر الصرف المباشر الآن</div>
-                    <div style="font-size:0.8rem; font-weight:700; color:#475569;" id="liveRateSourceTxt">جاري الجلب...</div>
+        <!-- البطاقة 1: التسعير التلقائي وسعر الصرف والهامش -->
+        <div class="settings-card">
+            <div class="section-title">💱 التسعير التلقائي وسعر الصرف والهامش</div>
+
+            <!-- معادلة السعر المباشرة -->
+            <div class="rate-equation-card">
+                <div class="rate-eq-top">
+                    <span class="rate-source-pill" id="liveRateSourceTxt">جاري الجلب...</span>
+                    <button class="btn-outline" style="padding:5px 11px; font-size:0.8rem;" onclick="refreshLiveUsdRate(true)">🔄 تحديث السعر</button>
                 </div>
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <span style="font-weight:900; font-size:1.25rem; color:var(--primary-dark);" dir="ltr" id="settingsLiveRateVal">...</span>
-                    <button class="btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="refreshLiveUsdRate(true)">🔄 تحديث</button>
+                <div class="rate-eq-grid">
+                    <div class="eq-box">
+                        <small>سعر السوق</small>
+                        <strong id="eqMarketRate">...</strong>
+                    </div>
+                    <div class="eq-op">+</div>
+                    <div class="eq-box">
+                        <small>الهامش المضاف</small>
+                        <strong id="eqMarginVal" style="color:#b45309;">0</strong>
+                    </div>
+                    <div class="eq-op">=</div>
+                    <div class="eq-box final">
+                        <small>السعر المعتمد</small>
+                        <strong id="eqFinalRate">...</strong>
+                    </div>
                 </div>
             </div>
 
-            <div class="input-group">
-                <label>العملة الافتراضية للمنتجات الجديدة</label>
-                <select id="sCurrency" onchange="updateSetting('currency', this.value)">
-                    <option value="$">الدولار الأمريكي ($)</option>
-                    <option value="ل.س">الليرة السورية (ل.س)</option>
-                </select>
+            <!-- التحكم السريع بهامش الأمان -->
+            <div class="margin-control-box">
+                <div class="margin-control-header">
+                    <label for="sUsdMargin">📈 هامش الأمان على سعر الصرف (ل.س)</label>
+                    <span style="font-size:0.76rem; font-weight:800; color:#b45309;">يُضاف لكل 1$ تلقائياً</span>
+                </div>
+                <div class="margin-input-row">
+                    <input type="number" step="any" id="sUsdMargin" placeholder="200" oninput="onMarginChanged(this.value)">
+                </div>
+                <div class="margin-step-btns">
+                    <button type="button" class="margin-step-btn" onclick="stepMargin(-100)">-100</button>
+                    <button type="button" class="margin-step-btn" onclick="stepMargin(-50)">-50</button>
+                    <button type="button" class="margin-step-btn reset" onclick="setMarginExact(0)">صفر</button>
+                    <button type="button" class="margin-step-btn" onclick="stepMargin(50)">+50</button>
+                    <button type="button" class="margin-step-btn" onclick="stepMargin(100)">+100</button>
+                </div>
+            </div>
+
+            <!-- وضع عرض الأسعار في واجهة الزبون -->
+            <div class="input-group" style="margin-bottom:8px;">
+                <label>👁️ كيف تظهر الأسعار للزبون؟</label>
+            </div>
+            <div class="mode-cards-grid">
+                <div class="mode-card" id="modeCard_auto_syp" onclick="selectCustomerPriceMode('auto_syp')">
+                    <div class="mode-card-radio"></div>
+                    <div>
+                        <div class="mode-card-title">
+                            <span>سوري تلقائي صامت (ل.س فقط)</span>
+                            <span class="mode-rec-badge">موصى به ⭐</span>
+                        </div>
+                        <div class="mode-card-desc">تُدخل الأسعار بالدولار من هنا، وتُحوّل تلقائياً مع الهامش للّيرة السورية عند الزبون بدون ظهور أي زر تحويل أو ذكر للدولار.</div>
+                    </div>
+                </div>
+
+                <div class="mode-card" id="modeCard_toggle" onclick="selectCustomerPriceMode('toggle')">
+                    <div class="mode-card-radio"></div>
+                    <div>
+                        <div class="mode-card-title"><span>زر تبديل للزبون ($ ↔ ل.س)</span></div>
+                        <div class="mode-card-desc">تظهر الأسعار بالدولار افتراضياً ويستطيع الزبون تحويلها للّيرة السورية (مع الهامش) عبر زر عائم.</div>
+                    </div>
+                </div>
+
+                <div class="mode-card" id="modeCard_usd_only" onclick="selectCustomerPriceMode('usd_only')">
+                    <div class="mode-card-radio"></div>
+                    <div>
+                        <div class="mode-card-title"><span>دولار فقط ($)</span></div>
+                        <div class="mode-card-desc">تظهر الأسعار للزبون كما أدخلتها تماماً بدون تحويل وبدون زر تبديل.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التقريب والسعر الاحتياطي -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <div class="input-group">
+                    <label>العملة الافتراضية للإدخال</label>
+                    <select id="sCurrency" onchange="updateSetting('currency', this.value)">
+                        <option value="$">الدولار الأمريكي ($)</option>
+                        <option value="ل.س">الليرة السورية (ل.س)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>تقريب السعر (ل.س)</label>
+                    <select id="sSypRound" onchange="onRoundingSettingChanged()">
+                        <option value="0">بدون تقريب</option>
+                        <option value="50">لأقرب 50 ل.س</option>
+                        <option value="100">لأقرب 100 ل.س</option>
+                        <option value="500">لأقرب 500 ل.س</option>
+                        <option value="1000">لأقرب 1,000 ل.س</option>
+                        <option value="5000">لأقرب 5,000 ل.س</option>
+                    </select>
+                </div>
             </div>
 
             <div class="toggle-setting-row">
                 <div>
-                    <strong>إظهار زر التحويل ($ ↔ ل.س) في واجهة الزبون</strong>
-                    <small>يعرض الأسعار بالدولار افتراضياً ويتيح للزبون تحويلها للسوري بضغطة زر.</small>
+                    <strong>التقريب دائماً للأعلى (لصالح المتجر)</strong>
+                    <small>مثال عند التقريب لـ 500: الرقم 11,100 يصبح 11,500 بدلاً من 11,000.</small>
                 </div>
-                <input type="checkbox" class="switch-input" id="sEnableCurToggle" onchange="updateSetting('enable_currency_toggle', this.checked)">
+                <input type="checkbox" class="switch-input" id="sSypRoundUp" onchange="onRoundingSettingChanged()">
             </div>
 
             <div class="input-group">
                 <label>سعر الصرف الاحتياطي (ل.س) — يُستخدم فقط عند تعطل المصادر المباشرة</label>
-                <input type="number" step="any" id="sFallbackRate" placeholder="مثال: 152" style="direction:ltr; text-align:right;" oninput="updateSetting('fallback_usd_rate', Number(this.value) || 0)">
+                <input type="number" step="any" id="sFallbackRate" placeholder="مثال: 11500" style="direction:ltr; text-align:right;" oninput="onFallbackRateChanged(this.value)">
             </div>
 
-            <div class="input-group">
-                <label>تقريب الأسعار عند التحويل للّيرة السورية</label>
-                <select id="sSypRound" onchange="updateSetting('syp_round_step', Number(this.value))">
-                    <option value="0">بدون تقريب (السعر الدقيق)</option>
-                    <option value="100">لأقرب 100 ل.س</option>
-                    <option value="500">لأقرب 500 ل.س</option>
-                    <option value="1000">لأقرب 1,000 ل.س</option>
-                </select>
+            <!-- محاكي سعر الزبون الفوري -->
+            <div class="simulator-box">
+                <div style="font-weight:900; font-size:0.92rem; color:var(--text-dark);">🧮 محاكي فوري (اختبر ما سيراه الزبون)</div>
+                <div class="sim-row">
+                    <div class="sim-input-wrap">
+                        <input type="number" step="any" id="simUsdInput" value="1" oninput="updateRateSimulator()">
+                        <span style="font-weight:900; color:var(--primary-dark);">$</span>
+                    </div>
+                    <span style="font-weight:900; color:var(--text-muted);">⬅️</span>
+                    <div class="sim-result" id="simSypResult">...</div>
+                </div>
+                <div class="sim-quick-examples" id="simQuickExamples"></div>
             </div>
+        </div>
 
-            <div class="section-title">✨ الهوية والأرقام</div>
+        <!-- البطاقة 2: الهوية والأرقام -->
+        <div class="settings-card">
+            <div class="section-title">✨ الهوية ومعلومات المطعم</div>
             <label style="font-weight:800; margin-bottom:10px; display:block;">شعار المطعم (اللوغو)</label>
             <div class="image-upload-box">
                 <input type="file" accept="image/*" onchange="handleLogoSelection(event)">
@@ -878,11 +1128,14 @@
             <div class="input-group"><label>اسم المطعم</label><input type="text" id="sName" oninput="updateSetting('store_name', this.value)"></div>
             <div class="input-group"><label>الوصف أسفل الاسم</label><input type="text" id="sDesc" oninput="updateSetting('store_desc', this.value)"></div>
             <div class="input-group"><label>الوصف التسويقي (الاحترافي)</label><textarea id="sHero" rows="3" oninput="updateSetting('hero_subtitle', this.value)"></textarea></div>
-            <div class="input-group"><label>رقم الواتساب (بدون +)</label><input type="text" id="sWhatsApp" oninput="updateSetting('whatsapp_number', this.value)"></div>
+            <div class="input-group"><label>رقم الواتساب (بدون +)</label><input type="text" id="sWhatsApp" style="direction:ltr; text-align:right;" oninput="updateSetting('whatsapp_number', this.value)"></div>
             <div class="input-group"><label>رسالة الواتساب التلقائية</label><textarea id="sMsg" rows="2" oninput="updateSetting('whatsapp_template', this.value)"></textarea></div>
+        </div>
 
+        <!-- البطاقة 3: المؤثرات الصوتية -->
+        <div class="settings-card">
             <div class="section-title">🎵 المؤثرات الصوتية</div>
-            <div class="image-upload-box">
+            <div class="image-upload-box" style="margin-bottom:0;">
                 <input type="file" accept="audio/*" onchange="handleAudioSelection(event)">
                 <div style="font-size: 2.5rem; margin-bottom: 10px;">🔊</div><div style="font-weight:800;">تغيير صوت النقر</div>
                 <audio id="sAudioPreview" controls style="display:none; width:100%; margin-top:15px; border-radius: 50px; z-index: 5; position: relative;"></audio>
@@ -900,24 +1153,88 @@
         <div class="nav-item" onclick="switchTab('settings', 'الإعدادات ⚙️', this)"><span>⚙️</span><span>الإعدادات</span></div>
     </div>
 
-    <!-- النوافذ السفلية (منتج / قسم) -->
+    <!-- النوافذ السفلية (منتج / قسم / تحكم سريع بسعر الصرف والهامش) -->
     <div class="sheet-overlay no-print" id="sheetOverlay" onclick="closeSheets()"></div>
+
+    <!-- نافذة التحكم السريع بسعر الصرف والهامش -->
+    <div class="bottom-sheet no-print" id="rateSheet">
+        <div class="sheet-header">
+            <h2>💱 التحكم السريع بالصرف والهامش</h2>
+            <button class="close-sheet" onclick="closeSheets()">✕</button>
+        </div>
+
+        <div class="rate-equation-card">
+            <div class="rate-eq-top">
+                <span class="rate-source-pill" id="qsRateSource">جاري الجلب...</span>
+                <button class="btn-outline" style="padding:5px 11px; font-size:0.8rem;" onclick="refreshLiveUsdRate(true)">🔄 تحديث الآن</button>
+            </div>
+            <div class="rate-eq-grid">
+                <div class="eq-box">
+                    <small>سعر السوق</small>
+                    <strong id="qsMarketRate">...</strong>
+                </div>
+                <div class="eq-op">+</div>
+                <div class="eq-box">
+                    <small>الهامش</small>
+                    <strong id="qsMarginVal" style="color:#b45309;">0</strong>
+                </div>
+                <div class="eq-op">=</div>
+                <div class="eq-box final">
+                    <small>المعتمد</small>
+                    <strong id="qsFinalRate">...</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="margin-control-box">
+            <div class="margin-control-header">
+                <label for="qsMarginInput">📈 تعديل الهامش (ل.س)</label>
+                <span style="font-size:0.78rem; font-weight:800; color:#b45309;" id="qsModeBadge">سوري تلقائي صامت</span>
+            </div>
+            <div class="margin-input-row">
+                <input type="number" step="any" id="qsMarginInput" placeholder="200" oninput="onMarginChanged(this.value)">
+            </div>
+            <div class="margin-step-btns">
+                <button type="button" class="margin-step-btn" onclick="stepMargin(-100)">-100</button>
+                <button type="button" class="margin-step-btn" onclick="stepMargin(-50)">-50</button>
+                <button type="button" class="margin-step-btn reset" onclick="setMarginExact(0)">صفر</button>
+                <button type="button" class="margin-step-btn" onclick="stepMargin(50)">+50</button>
+                <button type="button" class="margin-step-btn" onclick="stepMargin(100)">+100</button>
+            </div>
+        </div>
+
+        <div class="sim-quick-examples" id="qsQuickExamples" style="margin-bottom:16px; justify-content:center;"></div>
+
+        <div style="display:flex; gap:10px;">
+            <button class="btn-outline" style="flex:1;" onclick="closeSheets(); switchTab('settings', 'الإعدادات ⚙️', document.querySelectorAll('.nav-item')[3]);">⚙️ كل الإعدادات</button>
+            <button class="btn-primary" style="flex:1.2;" onclick="closeSheets()">تم ✔️</button>
+        </div>
+    </div>
 
     <div class="bottom-sheet no-print" id="productSheet">
         <div class="sheet-header"><h2 id="pSheetTitle">إضافة منتج</h2><button class="close-sheet" onclick="closeSheets()">✕</button></div>
         <div class="input-group"><label>اسم المنتج</label><input type="text" id="pName"></div>
         <div class="input-group"><label>الوصف</label><textarea id="pDesc" rows="2"></textarea></div>
         <div style="display: flex; gap: 10px;">
-            <div class="input-group" style="flex: 2;"><label>السعر</label><input type="number" step="any" id="pPrice" style="direction:ltr; text-align:center;"></div>
+            <div class="input-group" style="flex: 2;">
+                <label>السعر</label>
+                <input type="number" step="any" id="pPrice" style="direction:ltr; text-align:center;" oninput="updateProductSheetSypPreview()">
+            </div>
             <div class="input-group" style="flex: 1;"><label>الوحدة</label><input type="text" id="pUnit" placeholder="كغ، حبة.."></div>
             <div class="input-group" style="flex: 1;">
                 <label>العملة</label>
-                <select id="pCurrency">
+                <select id="pCurrency" onchange="updateProductSheetSypPreview()">
                     <option value="$">$</option>
                     <option value="ل.س">ل.س</option>
                 </select>
             </div>
         </div>
+
+        <div class="live-customer-preview-bar" id="productSheetSypBar" style="display:none;">
+            <span class="lcp-label">👁️ يظهر للزبون بالليرة السورية:</span>
+            <span class="lcp-val" id="productSheetSypVal">...</span>
+        </div>
+
         <div class="image-upload-box">
             <input type="file" id="pImage" accept="image/*" onchange="openCropper(event, 'product')">
             <div style="font-size: 2.5rem; margin-bottom: 10px;">📸</div><div style="font-weight:800;">تغيير الصورة</div>
@@ -965,7 +1282,7 @@
         let baseMenuData = null, baseSettingsData = null;
         let initialMenuSha = null, initialSettingsSha = null;
 
-        // سعر الصرف المباشر كما هو بدون تعديل
+        // سعر الصرف المباشر (السوق) بدون هامش
         let liveUsdRate = 0;
         let liveRateSource = '';
 
@@ -975,7 +1292,9 @@
         let currentPreviewCustomerName = '';
         let previewReturnSubTab = 'builder';
         let invoiceCurrencyMode = 'original'; // 'original' | 'syp'
+        let invoiceUseMargin = true;
         let currentPreviewPayload = null;
+        let qeAllExpanded = false;
 
         let editorState = {
             invoiceId: null,
@@ -993,7 +1312,7 @@
         let adminLevel = 'main', currentAdminCatId = null, currentAdminSubId = null, editId = null;
 
         /* =========================================================
-           2. دوال مساعدة عامة + جلب سعر الصرف المباشر
+           2. دوال مساعدة عامة + محرك سعر الصرف والهامش التلقائي
            ========================================================= */
         function utoa(str) { return btoa(unescape(encodeURIComponent(str))); }
         function atou(str) { return decodeURIComponent(escape(atob(str))); }
@@ -1028,26 +1347,159 @@
                 : rounded.toLocaleString('en-US', { maximumFractionDigits: 2 });
         }
 
-        function getEffectiveUsdRate() {
+        // سعر السوق الأساسي (المباشر أو الاحتياطي)
+        function getBaseUsdRate() {
             return liveUsdRate > 0 ? liveUsdRate : (Number(appSettings.fallback_usd_rate) || 0);
         }
 
-        function convertUsdToSyp(usdPrice) {
-            const rate = getEffectiveUsdRate();
+        // الهامش المضاف على سعر الصرف
+        function getUsdMargin() {
+            const m = Number(appSettings.usd_rate_margin);
+            return isFinite(m) ? m : 0;
+        }
+
+        // السعر النهائي المعتمد للتسعير (سعر السوق + الهامش)
+        function getEffectiveUsdRate(includeMargin = true) {
+            const base = getBaseUsdRate();
+            if (base <= 0) return 0;
+            if (!includeMargin) return base;
+            return Math.max(0, base + getUsdMargin());
+        }
+
+        function convertUsdToSyp(usdPrice, includeMargin = true) {
+            const rate = getEffectiveUsdRate(includeMargin);
             const val = parseCleanNumber(usdPrice);
             if (!rate || !isFinite(val)) return val;
             let syp = val * rate;
             const step = Number(appSettings.syp_round_step) || 0;
-            if (step > 0) syp = Math.round(syp / step) * step;
-            else syp = Math.round(syp * 100) / 100;
+            if (step > 0) {
+                syp = appSettings.syp_round_up
+                    ? Math.ceil(syp / step) * step
+                    : Math.round(syp / step) * step;
+            } else {
+                syp = appSettings.syp_round_up ? Math.ceil(syp) : Math.round(syp);
+            }
             return syp;
+        }
+
+        function getCustomerModeLabel(mode) {
+            if (mode === 'toggle') return 'زر تبديل ($ ↔ ل.س)';
+            if (mode === 'usd_only') return 'دولار فقط ($)';
+            return 'سوري تلقائي صامت 🇸🇾';
+        }
+
+        function formatItemSypPreview(price, cur) {
+            const eff = getEffectiveUsdRate(true);
+            if (cur !== '$' || eff <= 0) return '';
+            const num = parseCleanNumber(price);
+            if (!isFinite(num) || num <= 0) return '';
+            return `${formatNumberClean(convertUsdToSyp(num, true))} ل.س`;
+        }
+
+        function syncRateDisplaysEverywhere() {
+            const base = getBaseUsdRate();
+            const margin = getUsdMargin();
+            const eff = getEffectiveUsdRate(true);
+
+            const baseTxt = base > 0 ? formatNumberClean(base) : 'غير متوفر';
+            const marginSign = margin >= 0 ? `+${formatNumberClean(margin)}` : formatNumberClean(margin);
+            const effTxt = eff > 0 ? `${formatNumberClean(eff)} ل.س` : 'غير متوفر';
+            const effNumOnly = eff > 0 ? formatNumberClean(eff) : '—';
+
+            // الهيدر العلوي
+            const headerVal = document.getElementById('headerRateVal');
+            const headerChip = document.getElementById('headerMarginChip');
+            if (headerVal) headerVal.innerText = effTxt;
+            if (headerChip) {
+                if (margin !== 0 && eff > 0) {
+                    headerChip.innerText = marginSign;
+                    headerChip.style.display = 'inline-block';
+                } else {
+                    headerChip.style.display = 'none';
+                }
+            }
+
+            // معادلة صفحة الإعدادات
+            const eqM = document.getElementById('eqMarketRate');
+            const eqG = document.getElementById('eqMarginVal');
+            const eqF = document.getElementById('eqFinalRate');
+            const srcEl = document.getElementById('liveRateSourceTxt');
+            if (eqM) eqM.innerText = baseTxt;
+            if (eqG) eqG.innerText = formatNumberClean(margin);
+            if (eqF) eqF.innerText = effNumOnly;
+            if (srcEl) srcEl.innerText = liveRateSource || 'جاري الجلب...';
+
+            // معادلة النافذة السريعة
+            const qsM = document.getElementById('qsMarketRate');
+            const qsG = document.getElementById('qsMarginVal');
+            const qsF = document.getElementById('qsFinalRate');
+            const qsSrc = document.getElementById('qsRateSource');
+            const qsMode = document.getElementById('qsModeBadge');
+            if (qsM) qsM.innerText = baseTxt;
+            if (qsG) qsG.innerText = formatNumberClean(margin);
+            if (qsF) qsF.innerText = effNumOnly;
+            if (qsSrc) qsSrc.innerText = liveRateSource || 'جاري الجلب...';
+            if (qsMode) qsMode.innerText = getCustomerModeLabel(appSettings.customer_price_mode || 'auto_syp');
+
+            // تزامن حقول الإدخال للهامش
+            const sMargin = document.getElementById('sUsdMargin');
+            const qsMargin = document.getElementById('qsMarginInput');
+            if (sMargin && document.activeElement !== sMargin) sMargin.value = margin;
+            if (qsMargin && document.activeElement !== qsMargin) qsMargin.value = margin;
+
+            // تحديث المحاكي والأمثلة السريعة
+            updateRateSimulator();
+            updateProductSheetSypPreview();
+            refreshLiveSypBadgesInDOM();
+
+            // تحديث الفاتورة المفتوحة إذا كانت على وضع السوري
+            if (document.getElementById('view-invoice').classList.contains('active') && invoiceCurrencyMode === 'syp' && currentPreviewPayload) {
+                const p = currentPreviewPayload;
+                populateInvoiceDOM(p.customerName, p.itemIds, p.customPrices, p.itemsSnapshot, p.manualItems);
+                updateInvoiceRateStrip();
+            }
+        }
+
+        function updateRateSimulator() {
+            const simInput = document.getElementById('simUsdInput');
+            const simRes = document.getElementById('simSypResult');
+            const exBox = document.getElementById('simQuickExamples');
+            const qsExBox = document.getElementById('qsQuickExamples');
+            const eff = getEffectiveUsdRate(true);
+
+            if (simRes) {
+                const usd = parseCleanNumber(simInput ? simInput.value : 1);
+                simRes.innerText = (eff > 0 && isFinite(usd) && usd >= 0)
+                    ? `${formatNumberClean(convertUsdToSyp(usd, true))} ل.س`
+                    : 'غير متوفر';
+            }
+
+            const samples = [1, 2, 5, 10];
+            const pillsHtml = eff > 0
+                ? samples.map(v => `<span class="sim-pill"><bdi>${v}$</bdi> = <bdi>${formatNumberClean(convertUsdToSyp(v, true))}</bdi> ل.س</span>`).join('')
+                : '<span class="sim-pill">بانتظار توفر سعر الصرف...</span>';
+
+            if (exBox) exBox.innerHTML = pillsHtml;
+            if (qsExBox) qsExBox.innerHTML = pillsHtml;
+        }
+
+        function refreshLiveSypBadgesInDOM() {
+            // تحديث شارات الليرة في واجهة المحتوى والتعديل السريع بدون إعادة بناء الصفحة
+            document.querySelectorAll('[data-live-syp-price]').forEach(el => {
+                const price = el.getAttribute('data-live-syp-price');
+                const cur = el.getAttribute('data-live-syp-cur');
+                const txt = formatItemSypPreview(price, cur);
+                if (txt) {
+                    el.innerHTML = `للزبون: <bdi>${txt}</bdi>`;
+                    el.style.display = 'inline-flex';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
         }
 
         async function refreshLiveUsdRate(showFeedback = false) {
             const headerVal = document.getElementById('headerRateVal');
-            const settingsVal = document.getElementById('settingsLiveRateVal');
-            const sourceTxt = document.getElementById('liveRateSourceTxt');
-
             if (headerVal) headerVal.innerText = '...';
             try {
                 // المصدر الأساسي: أخبار الليرة
@@ -1056,7 +1508,7 @@
                 const rate = Number(data && data.usdsypd && data.usdsypd.sell);
                 if (isFinite(rate) && rate > 0) {
                     liveUsdRate = rate;
-                    liveRateSource = 'أخبار الليرة (مباشر)';
+                    liveRateSource = '🟢 أخبار الليرة (مباشر)';
                 } else throw new Error('Invalid primary rate');
             } catch (err) {
                 try {
@@ -1066,23 +1518,88 @@
                     const rate = Number(data && data.rates && data.rates[0] && data.rates[0].sell);
                     if (isFinite(rate) && rate > 0) {
                         liveUsdRate = rate;
-                        liveRateSource = 'ليرا سكوب (احتياطي)';
+                        liveRateSource = '🟢 ليرا سكوب (احتياطي)';
                     } else throw new Error('Invalid backup rate');
                 } catch (e) {
                     liveUsdRate = 0;
-                    liveRateSource = 'تعذر الاتصال (يُستخدم السعر الاحتياطي)';
+                    liveRateSource = '🟠 تعذر الاتصال (يُستخدم الاحتياطي)';
                 }
             }
 
-            const eff = getEffectiveUsdRate();
-            const displayStr = eff > 0 ? `${formatNumberClean(eff)} ل.س` : 'غير متوفر';
-            if (headerVal) headerVal.innerText = displayStr;
-            if (settingsVal) settingsVal.innerText = displayStr;
-            if (sourceTxt) sourceTxt.innerText = liveRateSource;
+            syncRateDisplaysEverywhere();
 
             if (showFeedback) {
-                showToast(eff > 0 ? `سعر الصرف الحالي: ${displayStr}` : 'تعذر جلب سعر الصرف', eff > 0 ? 'success' : 'error');
+                const eff = getEffectiveUsdRate(true);
+                const base = getBaseUsdRate();
+                const margin = getUsdMargin();
+                showToast(
+                    eff > 0
+                        ? `السوق: ${formatNumberClean(base)} + الهامش: ${formatNumberClean(margin)} = ${formatNumberClean(eff)} ل.س`
+                        : 'تعذر جلب سعر الصرف، تأكد من السعر الاحتياطي',
+                    eff > 0 ? 'success' : 'error'
+                );
             }
+        }
+
+        function openQuickRateSheet() {
+            syncRateDisplaysEverywhere();
+            document.getElementById('sheetOverlay').classList.add('active');
+            document.getElementById('rateSheet').classList.add('active');
+        }
+
+        function onMarginChanged(rawVal) {
+            const num = parseCleanNumber(rawVal);
+            appSettings.usd_rate_margin = isFinite(num) ? num : 0;
+            markUnsaved();
+            syncRateDisplaysEverywhere();
+        }
+
+        function stepMargin(delta) {
+            const next = getUsdMargin() + delta;
+            appSettings.usd_rate_margin = next;
+            const sMargin = document.getElementById('sUsdMargin');
+            const qsMargin = document.getElementById('qsMarginInput');
+            if (sMargin) sMargin.value = next;
+            if (qsMargin) qsMargin.value = next;
+            markUnsaved();
+            syncRateDisplaysEverywhere();
+        }
+
+        function setMarginExact(val) {
+            appSettings.usd_rate_margin = val;
+            const sMargin = document.getElementById('sUsdMargin');
+            const qsMargin = document.getElementById('qsMarginInput');
+            if (sMargin) sMargin.value = val;
+            if (qsMargin) qsMargin.value = val;
+            markUnsaved();
+            syncRateDisplaysEverywhere();
+            showToast(`تم تعيين الهامش إلى ${val} ل.س`);
+        }
+
+        function selectCustomerPriceMode(mode) {
+            appSettings.customer_price_mode = mode;
+            // التوافق التام مع الحقل القديم
+            appSettings.enable_currency_toggle = (mode === 'toggle');
+            ['auto_syp', 'toggle', 'usd_only'].forEach(m => {
+                const el = document.getElementById(`modeCard_${m}`);
+                if (el) el.classList.toggle('active', m === mode);
+            });
+            markUnsaved();
+            syncRateDisplaysEverywhere();
+            showToast(`تم اختيار: ${getCustomerModeLabel(mode)}`, 'success');
+        }
+
+        function onRoundingSettingChanged() {
+            appSettings.syp_round_step = Number(document.getElementById('sSypRound').value) || 0;
+            appSettings.syp_round_up = !!document.getElementById('sSypRoundUp').checked;
+            markUnsaved();
+            syncRateDisplaysEverywhere();
+        }
+
+        function onFallbackRateChanged(val) {
+            appSettings.fallback_usd_rate = Number(val) || 0;
+            markUnsaved();
+            syncRateDisplaysEverywhere();
         }
 
         let toastTimer = null;
@@ -1189,12 +1706,20 @@
             refreshLiveUsdRate(false);
             try {
                 const sData = await ghApi('settings.json');
-                appSettings = JSON.parse(atou(sData.content));
-                if (typeof appSettings.enable_currency_toggle === 'undefined') appSettings.enable_currency_toggle = true;
+                const rawSettings = JSON.parse(atou(sData.content));
+                baseSettingsData = JSON.parse(JSON.stringify(rawSettings));
+                appSettings = JSON.parse(JSON.stringify(rawSettings));
+
+                // القيم الافتراضية الذكية للنظام الجديد (التسعير الصامت + الهامش)
+                if (typeof appSettings.customer_price_mode === 'undefined') appSettings.customer_price_mode = 'auto_syp';
+                if (typeof appSettings.usd_rate_margin === 'undefined') appSettings.usd_rate_margin = 200;
                 if (typeof appSettings.syp_round_step === 'undefined') appSettings.syp_round_step = 0;
-                baseSettingsData = JSON.parse(JSON.stringify(appSettings));
+                if (typeof appSettings.syp_round_up === 'undefined') appSettings.syp_round_up = false;
+                appSettings.enable_currency_toggle = (appSettings.customer_price_mode === 'toggle');
+
                 initialSettingsSha = sData.sha;
                 populateSettingsUI();
+                syncRateDisplaysEverywhere();
 
                 const mData = await ghApi('menu.json');
                 menuData = JSON.parse(atou(mData.content));
@@ -1266,6 +1791,7 @@
                     stickyBar.classList.remove('visible');
                     if (title) document.getElementById('headerTitle').innerText = title;
                     document.getElementById('adminBackBtn').style.display = 'none';
+                    syncRateDisplaysEverywhere();
                 }
             } else {
                 stickyBar.classList.remove('visible');
@@ -1315,14 +1841,23 @@
             const curSel = document.getElementById('sCurrency');
             if (curSel) curSel.value = (appSettings.currency === 'ل.س') ? 'ل.س' : '$';
 
-            const togEl = document.getElementById('sEnableCurToggle');
-            if (togEl) togEl.checked = appSettings.enable_currency_toggle !== false;
+            const marginEl = document.getElementById('sUsdMargin');
+            if (marginEl) marginEl.value = getUsdMargin();
+
+            const mode = appSettings.customer_price_mode || 'auto_syp';
+            ['auto_syp', 'toggle', 'usd_only'].forEach(m => {
+                const el = document.getElementById(`modeCard_${m}`);
+                if (el) el.classList.toggle('active', m === mode);
+            });
 
             const fbEl = document.getElementById('sFallbackRate');
             if (fbEl) fbEl.value = appSettings.fallback_usd_rate || '';
 
             const rndEl = document.getElementById('sSypRound');
             if (rndEl) rndEl.value = String(appSettings.syp_round_step || 0);
+
+            const rndUpEl = document.getElementById('sSypRoundUp');
+            if (rndUpEl) rndUpEl.checked = !!appSettings.syp_round_up;
 
             if (appSettings.logo) { document.getElementById('sLogoPreview').src = getImgSrc(appSettings.logo); document.getElementById('sLogoPreview').style.display = 'inline-block'; }
             if (appSettings.click_sound) { document.getElementById('sAudioPreview').src = getImgSrc(appSettings.click_sound); document.getElementById('sAudioPreview').style.display = 'block'; }
@@ -1405,6 +1940,35 @@
             markUnsaved(); renderStructureLevel();
         }
 
+        function buildStructureItemCardHTML(catId, subId, item) {
+            const cur = item.currency || appSettings.currency || '$';
+            const unitText = item.unit ? ` / ${item.unit}` : '';
+            const subArg = subId ? `'${subId}'` : 'null';
+            const sypPreview = formatItemSypPreview(item.price, cur);
+
+            return `
+            <div class="card">
+                <div class="move-arrows">
+                    <button class="move-btn" onclick="moveNode('item', '${catId}', ${subArg}, '${item.id}', -1)">⬆️</button>
+                    <button class="move-btn" onclick="moveNode('item', '${catId}', ${subArg}, '${item.id}', 1)">⬇️</button>
+                </div>
+                <img src="${getImgSrc(item.thumb || item.image)}">
+                <div class="card-info">
+                    <h3>${escapeHtml(item.name)}</h3>
+                    <p><bdi>${item.price}</bdi> ${escapeHtml(cur)}${escapeHtml(unitText)}</p>
+                    <div class="card-syp-badge" data-live-syp-price="${escapeHtml(item.price)}" data-live-syp-cur="${escapeHtml(cur)}" style="${sypPreview ? '' : 'display:none;'}">
+                        للزبون: <bdi>${escapeHtml(sypPreview)}</bdi>
+                    </div>
+                </div>
+                <div class="actions-group">
+                    <div class="actions-row">
+                        <button class="action-btn edit" onclick="openProductSheet('${catId}', ${subArg}, '${item.id}')">✏️</button>
+                        <button class="action-btn delete" onclick="deleteItem('${catId}', ${subArg}, '${item.id}')">🗑️</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+
         function renderStructureLevel() {
             const list = document.getElementById('structureList'); list.innerHTML = '';
             const fabContainer = document.getElementById('fabContainer');
@@ -1458,20 +2022,7 @@
                     });
                 }
                 if (cat.items) {
-                    cat.items.forEach(item => {
-                        let cur = item.currency || appSettings.currency || '$';
-                        let unitText = item.unit ? ` / ${item.unit}` : '';
-                        list.innerHTML += `
-                        <div class="card">
-                            <div class="move-arrows">
-                                <button class="move-btn" onclick="moveNode('item', '${cat.id}', null, '${item.id}', -1)">⬆️</button>
-                                <button class="move-btn" onclick="moveNode('item', '${cat.id}', null, '${item.id}', 1)">⬇️</button>
-                            </div>
-                            <img src="${getImgSrc(item.thumb || item.image)}">
-                            <div class="card-info"><h3>${escapeHtml(item.name)}</h3><p><bdi>${item.price}</bdi> ${escapeHtml(cur)}${escapeHtml(unitText)}</p></div>
-                            <div class="actions-group"><div class="actions-row"><button class="action-btn edit" onclick="openProductSheet('${cat.id}', null, '${item.id}')">✏️</button><button class="action-btn delete" onclick="deleteItem('${cat.id}', null, '${item.id}')">🗑️</button></div></div>
-                        </div>`;
-                    });
+                    cat.items.forEach(item => { list.innerHTML += buildStructureItemCardHTML(cat.id, null, item); });
                 }
             } else if (adminLevel === 'items') {
                 const cat = menuData.categories.find(c => c.id === currentAdminCatId);
@@ -1482,20 +2033,7 @@
                 if (instBtn && typeof deferredPrompt !== 'undefined') instBtn.style.bottom = '170px';
 
                 if (sub.items) {
-                    sub.items.forEach(item => {
-                        let cur = item.currency || appSettings.currency || '$';
-                        let unitText = item.unit ? ` / ${item.unit}` : '';
-                        list.innerHTML += `
-                        <div class="card">
-                            <div class="move-arrows">
-                                <button class="move-btn" onclick="moveNode('item', '${cat.id}', '${sub.id}', '${item.id}', -1)">⬆️</button>
-                                <button class="move-btn" onclick="moveNode('item', '${cat.id}', '${sub.id}', '${item.id}', 1)">⬇️</button>
-                            </div>
-                            <img src="${getImgSrc(item.thumb || item.image)}">
-                            <div class="card-info"><h3>${escapeHtml(item.name)}</h3><p><bdi>${item.price}</bdi> ${escapeHtml(cur)}${escapeHtml(unitText)}</p></div>
-                            <div class="actions-group"><div class="actions-row"><button class="action-btn edit" onclick="openProductSheet('${cat.id}', '${sub.id}', '${item.id}')">✏️</button><button class="action-btn delete" onclick="deleteItem('${cat.id}', '${sub.id}', '${item.id}')">🗑️</button></div></div>
-                        </div>`;
-                    });
+                    sub.items.forEach(item => { list.innerHTML += buildStructureItemCardHTML(cat.id, sub.id, item); });
                 }
             }
         }
@@ -1539,8 +2077,8 @@
         }
 
         function applyCategoryChange() {
-            const name = document.getElementById('cName').value;
-            if (!name || (!tempUploads.category && !editId)) return alert("الاسم والصورة مطلوبان");
+            const name = document.getElementById('cName').value.trim();
+            if (!name || (!tempUploads.category && !editId)) return showToast("الاسم والصورة مطلوبان", "error");
             let targetObj;
             if (editCatType === 'main') {
                 if (editId) targetObj = menuData.categories.find(c => c.id === editId);
@@ -1557,6 +2095,21 @@
                 targetObj.tempExt = tempUploads.category.ext; targetObj.image = tempUploads.category.origFull; targetObj.thumb = tempUploads.category.thumbFull;
             }
             markUnsaved(); renderStructureLevel(); closeSheets();
+        }
+
+        function updateProductSheetSypPreview() {
+            const bar = document.getElementById('productSheetSypBar');
+            const valEl = document.getElementById('productSheetSypVal');
+            if (!bar || !valEl) return;
+            const price = document.getElementById('pPrice').value;
+            const cur = document.getElementById('pCurrency').value;
+            const txt = formatItemSypPreview(price, cur);
+            if (txt) {
+                valEl.innerHTML = `<bdi>${txt}</bdi>`;
+                bar.style.display = 'flex';
+            } else {
+                bar.style.display = 'none';
+            }
         }
 
         let editProdCatId = null, editProdSubId = null;
@@ -1579,6 +2132,7 @@
                 document.getElementById('pUnit').value = item.unit || '';
                 if (item.image) { document.getElementById('pPreview').src = getImgSrc(item.thumb || item.image); document.getElementById('pPreview').style.display = 'inline-block'; }
             }
+            updateProductSheetSypPreview();
             document.getElementById('sheetOverlay').classList.add('active');
             document.getElementById('productSheet').classList.add('active');
         }
@@ -1587,7 +2141,7 @@
             const name = document.getElementById('pName').value.trim(), desc = document.getElementById('pDesc').value.trim(),
                   price = document.getElementById('pPrice').value.trim(), currency = document.getElementById('pCurrency').value,
                   unit = document.getElementById('pUnit').value.trim();
-            if (!name || !price) return alert("أكمل البيانات");
+            if (!name || !price) return showToast("أكمل الاسم والسعر أولاً", "error");
             const cat = menuData.categories.find(c => c.id === editProdCatId);
             let itemArrayObj = editProdSubId ? cat.subcategories.find(s => s.id === editProdSubId) : cat;
             if (!itemArrayObj.items) itemArrayObj.items = [];
@@ -1621,14 +2175,22 @@
         }
 
         /* =========================================================
-           7. التعديل السريع للأسعار والعملة
+           7. التعديل السريع للأسعار والعملة (مع بحث + معاينة السوري)
            ========================================================= */
-        function buildQuickEditRow(catId, subId, item, defaultCurrency, indent = false) {
+        function buildQuickEditRow(catId, subId, item, defaultCurrency, sectionName, indent = false) {
             const cur = item.currency || defaultCurrency;
             const subArg = subId ? `'${subId}'` : 'null';
+            const sypPreview = formatItemSypPreview(item.price, cur);
+            const searchKey = normalizeArabic(`${item.name} ${sectionName}`);
+
             return `
-            <div class="qe-row">
-                <div class="qe-name" style="${indent ? 'padding-right: 16px; color:#475569;' : ''}">${escapeHtml(item.name)}</div>
+            <div class="qe-row" data-qe-search="${escapeHtml(searchKey)}">
+                <div class="qe-name-col" style="${indent ? 'padding-right: 12px;' : ''}">
+                    <div class="qe-name" style="${indent ? 'color:#475569;' : ''}">${escapeHtml(item.name)}</div>
+                    <span class="qe-syp-live" id="qe_syp_${item.id}" data-live-syp-price="${escapeHtml(item.price)}" data-live-syp-cur="${escapeHtml(cur)}" style="${sypPreview ? '' : 'display:none;'}">
+                        للزبون: <bdi>${escapeHtml(sypPreview)}</bdi>
+                    </span>
+                </div>
                 <div class="qe-input-wrapper">
                     <input type="number" step="any" class="qe-input" value="${item.price}" oninput="quickUpdatePrice('${catId}', ${subArg}, '${item.id}', this.value, this)">
                     <select class="qe-cur-select" onchange="quickUpdateCurrency('${catId}', ${subArg}, '${item.id}', this.value, this)">
@@ -1643,6 +2205,10 @@
         function renderQuickEdit() {
             const container = document.getElementById('quickEditContainer');
             let html = '', defaultCurrency = appSettings.currency || '$';
+            qeAllExpanded = false;
+            const tBtn = document.getElementById('qeToggleAllBtn');
+            if (tBtn) tBtn.innerText = 'فتح الكل';
+
             if (!menuData.categories || menuData.categories.length === 0) {
                 container.innerHTML = '<div style="text-align:center; padding:30px; font-weight:800; color:var(--text-muted);">لا يوجد منتجات قابلة للتعديل حتى الآن.</div>';
                 return;
@@ -1651,27 +2217,31 @@
                 let hasItems = false, catContent = '';
                 if (cat.items && cat.items.length > 0) {
                     hasItems = true;
-                    cat.items.forEach(item => { catContent += buildQuickEditRow(cat.id, null, item, defaultCurrency, false); });
+                    cat.items.forEach(item => { catContent += buildQuickEditRow(cat.id, null, item, defaultCurrency, cat.name, false); });
                 }
                 if (cat.subcategories) {
                     cat.subcategories.forEach(sub => {
                         if (sub.items && sub.items.length > 0) {
                             hasItems = true;
-                            catContent += `<div class="qe-sub-header">📂 ${escapeHtml(sub.name)}</div>`;
-                            sub.items.forEach(item => { catContent += buildQuickEditRow(cat.id, sub.id, item, defaultCurrency, true); });
+                            catContent += `<div class="qe-sub-block"><div class="qe-sub-header">📂 ${escapeHtml(sub.name)}</div>`;
+                            sub.items.forEach(item => { catContent += buildQuickEditRow(cat.id, sub.id, item, defaultCurrency, `${cat.name} ${sub.name}`, true); });
+                            catContent += `</div>`;
                         }
                     });
                 }
                 if (hasItems) {
                     html += `
-                    <div class="accordion-header" id="acc-header-${cat.id}" onclick="toggleAccordion('${cat.id}')">
-                        <span>📁 ${escapeHtml(cat.name)}</span>
-                        <span class="accordion-arrow">▼</span>
-                    </div>
-                    <div class="accordion-content" id="acc-content-${cat.id}">${catContent}</div>`;
+                    <div class="qe-cat-block" data-qe-cat="${cat.id}">
+                        <div class="accordion-header" id="acc-header-${cat.id}" onclick="toggleAccordion('${cat.id}')">
+                            <span>📁 ${escapeHtml(cat.name)}</span>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content" id="acc-content-${cat.id}">${catContent}</div>
+                    </div>`;
                 }
             });
             container.innerHTML = html || '<div style="text-align:center; padding:30px; font-weight:800; color:var(--text-muted);">لا يوجد منتجات قابلة للتعديل.</div>';
+            filterQuickEdit();
         }
 
         function toggleAccordion(id) {
@@ -1679,15 +2249,74 @@
             document.getElementById('acc-content-' + id).classList.toggle('active');
         }
 
+        function toggleAllQuickEditAccordions() {
+            qeAllExpanded = !qeAllExpanded;
+            document.querySelectorAll('#quickEditContainer .accordion-header').forEach(h => h.classList.toggle('active', qeAllExpanded));
+            document.querySelectorAll('#quickEditContainer .accordion-content').forEach(c => c.classList.toggle('active', qeAllExpanded));
+            const btn = document.getElementById('qeToggleAllBtn');
+            if (btn) btn.innerText = qeAllExpanded ? 'إغلاق الكل' : 'فتح الكل';
+        }
+
+        function clearQeSearch() {
+            document.getElementById('qeSearchInput').value = '';
+            filterQuickEdit();
+            document.getElementById('qeSearchInput').focus();
+        }
+
+        function filterQuickEdit() {
+            const input = document.getElementById('qeSearchInput');
+            const clearBtn = document.getElementById('clearQeSearchBtn');
+            const q = normalizeArabic(input ? input.value : '');
+            if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+
+            document.querySelectorAll('#quickEditContainer .qe-cat-block').forEach(catBlock => {
+                let anyInCat = false;
+                catBlock.querySelectorAll('.qe-row').forEach(row => {
+                    const match = !q || (row.dataset.qeSearch || '').includes(q);
+                    row.style.display = match ? 'flex' : 'none';
+                    if (match) anyInCat = true;
+                });
+                catBlock.querySelectorAll('.qe-sub-block').forEach(subBlock => {
+                    const hasSubMatch = Array.from(subBlock.querySelectorAll('.qe-row')).some(r => r.style.display !== 'none');
+                    subBlock.style.display = hasSubMatch ? 'block' : 'none';
+                });
+
+                catBlock.style.display = anyInCat ? 'block' : 'none';
+                if (q && anyInCat) {
+                    const h = catBlock.querySelector('.accordion-header');
+                    const c = catBlock.querySelector('.accordion-content');
+                    if (h) h.classList.add('active');
+                    if (c) c.classList.add('active');
+                }
+            });
+        }
+
+        function updateQeRowLiveBadge(itemId, price, cur) {
+            const badge = document.getElementById(`qe_syp_${itemId}`);
+            if (!badge) return;
+            badge.setAttribute('data-live-syp-price', price);
+            badge.setAttribute('data-live-syp-cur', cur);
+            const txt = formatItemSypPreview(price, cur);
+            if (txt) {
+                badge.innerHTML = `للزبون: <bdi>${txt}</bdi>`;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
         function quickUpdatePrice(catId, subId, itemId, newPrice, inputEl) {
             if (newPrice === '') return;
             const cat = menuData.categories.find(c => c.id === catId);
             const targetArray = subId ? cat.subcategories.find(s => s.id === subId).items : cat.items;
             const item = targetArray.find(i => i.id === itemId);
-            if (item && String(item.price) !== String(newPrice)) {
-                item.price = newPrice;
-                inputEl.parentElement.classList.add('changed');
-                markUnsaved();
+            if (item) {
+                if (String(item.price) !== String(newPrice)) {
+                    item.price = newPrice;
+                    inputEl.parentElement.classList.add('changed');
+                    markUnsaved();
+                }
+                updateQeRowLiveBadge(itemId, item.price, item.currency || appSettings.currency || '$');
             }
         }
 
@@ -1695,10 +2324,13 @@
             const cat = menuData.categories.find(c => c.id === catId);
             const targetArray = subId ? cat.subcategories.find(s => s.id === subId).items : cat.items;
             const item = targetArray.find(i => i.id === itemId);
-            if (item && item.currency !== newCur) {
-                item.currency = newCur;
-                selectEl.parentElement.classList.add('changed');
-                markUnsaved();
+            if (item) {
+                if (item.currency !== newCur) {
+                    item.currency = newCur;
+                    selectEl.parentElement.classList.add('changed');
+                    markUnsaved();
+                }
+                updateQeRowLiveBadge(itemId, item.price, newCur);
             }
         }
 
@@ -2271,26 +2903,55 @@
         }
 
         /* =========================================================
-           9. بناء ورقة الفاتورة A4 وتصدير PDF الاحترافي (modern-screenshot + jsPDF)
+           9. بناء ورقة الفاتورة A4 وتصدير PDF الاحترافي
            ========================================================= */
         function formatInvoicePriceValue(rawPrice, cur) {
             if (invoiceCurrencyMode === 'syp' && cur === '$') {
-                const eff = getEffectiveUsdRate();
+                const eff = getEffectiveUsdRate(invoiceUseMargin);
                 if (eff > 0) {
-                    return { priceStr: formatNumberClean(convertUsdToSyp(rawPrice)), curStr: 'ل.س' };
+                    return { priceStr: formatNumberClean(convertUsdToSyp(rawPrice, invoiceUseMargin)), curStr: 'ل.س' };
                 }
             }
             return { priceStr: formatNumberClean(rawPrice), curStr: cur };
         }
 
+        function updateInvoiceRateStrip() {
+            const strip = document.getElementById('invRateStrip');
+            const infoTxt = document.getElementById('invRateInfoText');
+            const hint = document.getElementById('invMarginHint');
+            const chk = document.getElementById('invIncludeMarginChk');
+            if (!strip) return;
+
+            if (invoiceCurrencyMode === 'syp') {
+                const eff = getEffectiveUsdRate(invoiceUseMargin);
+                const margin = getUsdMargin();
+                if (chk) chk.checked = invoiceUseMargin;
+                if (hint) hint.innerText = (margin >= 0 ? '+' : '') + formatNumberClean(margin);
+                if (infoTxt) infoTxt.innerText = `💱 التحويل محتسب على: 1$ = ${formatNumberClean(eff)} ل.س`;
+                strip.style.display = 'flex';
+            } else {
+                strip.style.display = 'none';
+            }
+        }
+
+        function onInvoiceMarginToggle(checked) {
+            invoiceUseMargin = !!checked;
+            updateInvoiceRateStrip();
+            if (currentPreviewPayload) {
+                const p = currentPreviewPayload;
+                populateInvoiceDOM(p.customerName, p.itemIds, p.customPrices, p.itemsSnapshot, p.manualItems);
+            }
+        }
+
         function setInvoiceCurrencyMode(mode) {
-            if (mode === 'syp' && getEffectiveUsdRate() <= 0) {
+            if (mode === 'syp' && getEffectiveUsdRate(invoiceUseMargin) <= 0) {
                 showToast('لم يتوفر سعر صرف بعد، اضغط تحديث أو عيّن سعر صرف احتياطي', 'error');
                 return;
             }
             invoiceCurrencyMode = mode;
             document.getElementById('invCurOrigBtn').classList.toggle('active', mode === 'original');
             document.getElementById('invCurSypBtn').classList.toggle('active', mode === 'syp');
+            updateInvoiceRateStrip();
             if (currentPreviewPayload) {
                 const p = currentPreviewPayload;
                 populateInvoiceDOM(p.customerName, p.itemIds, p.customPrices, p.itemsSnapshot, p.manualItems);
@@ -2323,7 +2984,6 @@
 
             if (resolvedItems.length === 0) return false;
 
-            // تجميع العناصر حسب القسم مع الحفاظ على الترتيب
             const groupedMap = new Map();
             resolvedItems.forEach(item => {
                 const sec = item.section || 'أصناف إضافية';
@@ -2382,9 +3042,13 @@
             if (editorState.selectedIds.size === 0 && editorState.manualItems.length === 0) {
                 return showToast('يرجى تحديد منتج أو إضافة منتج يدوي أولاً 📄', 'error');
             }
-            invoiceCurrencyMode = 'original';
-            document.getElementById('invCurOrigBtn').classList.add('active');
-            document.getElementById('invCurSypBtn').classList.remove('active');
+            invoiceUseMargin = true;
+            // إذا كان المتجر على الوضع السوري التلقائي نبدأ المعاينة بالسوري مباشرة لتسهيل العمل
+            const defaultMode = (appSettings.customer_price_mode === 'auto_syp' && getEffectiveUsdRate(true) > 0) ? 'syp' : 'original';
+            invoiceCurrencyMode = defaultMode;
+            document.getElementById('invCurOrigBtn').classList.toggle('active', defaultMode === 'original');
+            document.getElementById('invCurSypBtn').classList.toggle('active', defaultMode === 'syp');
+            updateInvoiceRateStrip();
 
             const ok = populateInvoiceDOM(
                 editorState.customerName.trim(),
@@ -2405,9 +3069,12 @@
         function previewSavedInvoice(invId) {
             const inv = savedInvoices.find(x => x.id === invId);
             if (!inv) return;
-            invoiceCurrencyMode = 'original';
-            document.getElementById('invCurOrigBtn').classList.add('active');
-            document.getElementById('invCurSypBtn').classList.remove('active');
+            invoiceUseMargin = true;
+            const defaultMode = (appSettings.customer_price_mode === 'auto_syp' && getEffectiveUsdRate(true) > 0) ? 'syp' : 'original';
+            invoiceCurrencyMode = defaultMode;
+            document.getElementById('invCurOrigBtn').classList.toggle('active', defaultMode === 'original');
+            document.getElementById('invCurSypBtn').classList.toggle('active', defaultMode === 'syp');
+            updateInvoiceRateStrip();
 
             const ok = populateInvoiceDOM(
                 inv.customerName,
@@ -2428,7 +3095,8 @@
         async function quickExportSavedInvoice(invId) {
             const inv = savedInvoices.find(x => x.id === invId);
             if (!inv) return;
-            invoiceCurrencyMode = 'original';
+            invoiceUseMargin = true;
+            invoiceCurrencyMode = (appSettings.customer_price_mode === 'auto_syp' && getEffectiveUsdRate(true) > 0) ? 'syp' : 'original';
             const ok = populateInvoiceDOM(
                 inv.customerName,
                 inv.itemIds || [],
