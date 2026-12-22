@@ -15,7 +15,10 @@
   "hero_subtitle": "شركة متخصصة بتلبية احتياجات المطاعم والفنادق والكافيه بأفضل سعر  وأفضل جودة اطلب الان",
   "instagram_url": "كمان احمد محمود بيك",
   "click_sound": "./images/sound_1784329197355.mp3",
-  "enable_currency_toggle": true,
+  "enable_currency_toggle": false,
   "syp_round_step": 0,
-  "fallback_usd_rate": 3
+  "fallback_usd_rate": 0,
+  "customer_price_mode": "auto_syp",
+  "usd_rate_margin": 2,
+  "syp_round_up": false
 }
